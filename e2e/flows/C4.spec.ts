@@ -73,7 +73,7 @@ test("C4 · the owner edits this round directly: remove, reorder, add, and rewor
 test("C4 · a date taken out of this round stays out, and a paused loop says edits wait for it", async ({ page }) => {
   const loop = await seedLoop();
   const alice = loop.members.find((member) => member.email.startsWith("alice"))!;
-  await rows("insert into questions (group_id, text, frequency, format, active, date_kind, month, day, about_membership_id) values ($1, '', 'on_date', 'written', false, 'birthday', 1, 6, $2)", [loop.groupId, alice.id]);
+  await rows("insert into questions (group_id, text, frequency, format, date_kind, month, day, about_membership_id) values ($1, '', 'on_date', 'written', 'birthday', 1, 6, $2)", [loop.groupId, alice.id]);
   await runSweep(AFTER_FIRST_SLOT);
   await rows("update groups set paused_at = $1 where id = $2", [AFTER_FIRST_SLOT.toISOString(), loop.groupId]);
   await signIn(page, "owner@friendloop.test");

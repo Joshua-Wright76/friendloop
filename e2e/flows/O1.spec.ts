@@ -67,7 +67,7 @@ test("O1 · only people who manage the loop see the dates", async ({ page }) => 
     ],
   });
   const alice = loop.members.find((member) => member.email.startsWith("alice"))!;
-  await rows("insert into questions (group_id, text, frequency, format, active, date_kind, month, day, about_membership_id) values ($1, '', 'on_date', 'written', false, 'birthday', 3, 1, $2)", [loop.groupId, alice.id]);
+  await rows("insert into questions (group_id, text, frequency, format, date_kind, month, day, about_membership_id) values ($1, '', 'on_date', 'written', 'birthday', 3, 1, $2)", [loop.groupId, alice.id]);
 
   await signIn(page, "alice@friendloop.test");
   await freezeClock(page, E2E_NOW);
