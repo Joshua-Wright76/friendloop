@@ -14,16 +14,6 @@ import {
 } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 
-/*
- * Still in the database, no longer here (docs/questions-unify-design.md, PR D):
- * the legacy `sections`, `events`, `issue_sections`, `section_replies`,
- * `section_media` and `unify_ids` tables, `questions.active`/`skip_next`/`kind`,
- * `issue_questions.kind`, both `question_cursor` columns, `replies.status`/
- * `submitted_at`, their enums, and the `fill_format_from_kind` trigger. The release
- * before the contract still named them, so they are dropped one release later;
- * `drizzle-kit generate` emits those drops, and they belong in that migration only.
- */
-
 /** Management rights. */
 export const accessEnum = pgEnum("access", ["owner", "admin", "member"]);
 /** Whether a member is asked to write. */

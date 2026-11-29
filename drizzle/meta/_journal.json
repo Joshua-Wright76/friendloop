@@ -218,6 +218,13 @@
       "when": 1794766000000,
       "tag": "0030_questions_contract",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1795975000000,
+      "tag": "0031_drop_legacy",
+      "breakpoints": true
     }
   ]
 }

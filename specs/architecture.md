@@ -253,16 +253,18 @@ Copied round items are `from_section`: they render as sections always did (§17,
 left them). The migration took `SHARE ROW EXCLUSIVE` locks on the legacy tables, so
 a legacy write from the release still serving waited and was then mirrored.
 
-**The contract (PR D, migration `0030`).** The mirror triggers and copy functions
-are gone, and `format` is required on `questions` and `issue_questions`. The code
-no longer names the legacy tables, `unify_ids`, `questions.active`/`skip_next`/
-`kind`, `issue_questions.kind`, either `question_cursor` or `replies.status`/
-`submitted_at`, nor the old sheet's `sectionDraft`/`sectionMusic`/`/section-media`
-writes. The release before it still did (Drizzle lists every column of a table it
-inserts into), so the tables and columns themselves are dropped one release
-later. Until then the `fill_format_from_kind` trigger fills a missing `format` from
-`kind` (that release creates a loop's first questions without one) and keeps
-`kind` in step with `format`, so a rollback still reads a poll as a poll.
+**The contract (PR D, migrations `0030` and `0031`).** It shipped in two halves,
+because Drizzle lists every column of a table it inserts into, so the release then
+serving still named everything the contract retires. `0030` dropped the mirror
+triggers and copy functions and made `format` required on `questions` and
+`issue_questions`, and its code stopped naming the legacy tables, `unify_ids`,
+`questions.active`/`skip_next`/`kind`, `issue_questions.kind`, either
+`question_cursor` and `replies.status`/`submitted_at`, along with the old sheet's
+`sectionDraft`/`sectionMusic`/`/section-media` writes. For that one release the
+`fill_format_from_kind` trigger filled a missing `format` from `kind` and kept the
+two in step, so a rollback still read a poll as a poll. `0031`, one release later,
+drops the five legacy tables, `unify_ids`, those columns, the `question_kind`,
+`reply_status` and `section_kind` enums, and the trigger and its function.
 
 ## 14 · A poll is a question, and a pick is a reply
 
@@ -563,8 +565,8 @@ the last words to save and confirms it, but nothing needs pressing to count.
 
 Migration `0021` set `never_sent` on drafts in rounds that had already gone out or
 been dropped, so they don't appear in those rounds now that drafts are answers.
-`never_sent` is the only thing that keeps them out; nothing reads `replies.status`
-or `submitted_at`, which are dropped after the contract (§13).
+`never_sent` is the only thing that keeps them out. `replies.status` and
+`submitted_at` are gone (`0031`, §13).
 
 Because a half-finished sentence is an answer, a round stays a surprise until it
 goes out: before delivery, the round's page shows a member only their own answers.
